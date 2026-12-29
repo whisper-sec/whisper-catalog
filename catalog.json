@@ -171,7 +171,7 @@
       "id": "attack-surface",
       "title": "Attack-Surface Mapper",
       "purpose": "Map everything about a domain that's exposed to the outside world, scored for risk.",
-      "why": "Maps the full external footprint - subdomains, name/mail servers, registrant, third-party services, connected web - and scores the exposure.",
+      "why": "Maps the external footprint - subdomains, name/mail servers, registrant, third-party services, connected web - from a bounded read of each, and scores the exposure.",
       "category": "Attack surface & recon / DNS & email security / SOC, DFIR & IR / Infrastructure, supply-chain & compliance / Brand protection",
       "docPath": "/docs/recipes/pentest-recon",
       "tags": [
@@ -234,7 +234,7 @@
         "sources",
         "advisory"
       ],
-      "prompt": "Map and grade the external attack surface of github.com: run run_workflow (attack-surface) to enumerate subdomains (DNS + CT), nameservers, mail/SPF/DMARC, registrar, de-CDN origins and the serving IPs' ASN/TLS/threat posture, and use explain_indicator to score any exposed host or origin. Cite every claim with the step's bound Cypher and rowCount; treat coverage gaps as no-data != benign.",
+      "prompt": "Map and grade the external attack surface of github.com: run run_workflow (attack-surface) to count the names directly under it and list a part of them (DNS, and up to 50 from CT logs), nameservers, mail/SPF/DMARC, registrar, and the serving IPs' ASN and threat posture; with level deep also candidate origins behind a CDN; and use explain_indicator to score any exposed host or origin. Cite every claim with the step's bound Cypher and rowCount; treat coverage gaps as no-data != benign.",
       "provenance": true,
       "version": "1.0.0"
     },
@@ -490,7 +490,7 @@
         "coverage",
         "evidence"
       ],
-      "prompt": "Investigate theblackservicenetwork.com (no single verdict - relationship evidence, not attribution): run run_workflow (indicator). Self-throttled fan-out (no depth knob): hostname->resolved IPs & whole subdomain family, IP->co-tenant hosts & prefix, ASN->prefixes, prefix->IPs, threat-checking every node. De-CDNs to real origin, names operator from origin ASN. NEVER inherits maliciousness from shared CDN/anycast/cloud. Posture labelled (no score); no-data != safe. Cite every observation with the step's bound Cypher and rowCount.",
+      "prompt": "Investigate theblackservicenetwork.com (no single verdict - relationship evidence, not attribution): run run_workflow (indicator). Self-throttled fan-out (no depth knob): hostname->resolved IPs & subdomains (all names directly under the domain are counted, up to 100 are listed, deeper ones only in part), IP->co-tenant hosts & prefix, ASN->prefixes, prefix->IPs, threat-checking every node. De-CDNs to real origin, names operator from origin ASN. NEVER inherits maliciousness from shared CDN/anycast/cloud. Posture labelled (no score); no-data != safe. Cite every observation with the step's bound Cypher and rowCount.",
       "provenance": true,
       "version": "1.0.0"
     },
@@ -659,7 +659,7 @@
         "region",
         "country"
       ],
-      "prompt": "Measure atlassian.com's infrastructure concentration risk - how few distinct networks its whole subdomain footprint rests on (the DORA concentration read): run run_workflow (map-supply-chain-concentration), and use query to drill any single ASN the dependency concentrates on. Cite every claim with the step's bound Cypher and rowCount; treat coverage gaps as no-data != benign.",
+      "prompt": "Measure atlassian.com's infrastructure concentration risk - how few distinct networks its addresses rest on, from a sample of up to 40 IPv4 addresses, its own and those of the names directly under it (the DORA concentration read): run run_workflow (map-supply-chain-concentration), and use query to drill any single ASN the dependency concentrates on. Cite every claim with the step's bound Cypher and rowCount; treat coverage gaps as no-data != benign.",
       "provenance": true,
       "version": "1.0.0"
     },

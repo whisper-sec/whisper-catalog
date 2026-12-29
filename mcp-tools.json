@@ -124,7 +124,7 @@
     },
     {
       "name": "whisper_attackSurface",
-      "description": "Map everything about a domain that's exposed to the outside world, scored for risk. Maps the full external footprint - subdomains, name/mail servers, registrant, third-party services, connected web - and scores the exposure.",
+      "description": "Map everything about a domain that's exposed to the outside world, scored for risk. Maps the external footprint - subdomains, name/mail servers, registrant, third-party services, connected web - from a bounded read of each, and scores the exposure.",
       "inputSchema": {
         "type": "object",
         "properties": {
